@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Efootball Tournament</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0f1a;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #0f172a, #020617);
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .cta-btn {
+      background: #00ffcc;
+      color: black;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .cta-btn:hover {
+      background: #00ccaa;
+    }
+
+    section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .prize {
+      font-size: 32px;
+      color: #00ffcc;
+      margin: 20px 0;
+    }
+
+    .countdown {
+      font-size: 28px;
+      color: #ff4d4d;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: #111827;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      width: 250px;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚽ eFootball Tournament</h1>
+  <p>Compete. Win. Become Champion.</p>
+  <div class="prize">🏆 Win KES 10,000</div>
+  <button class="cta-btn" onclick="scrollToRegister()">Register Now</button>
+  <div class="countdown" id="countdown"></div>
+</header>
+
+<section>
+  <h2>🎮 Tournament Details</h2>
+  <div class="card">📅 Date: May 10</div>
+  <div class="card">🎮 Platform: Mobile / Console</div>
+  <div class="card">⚔️ Format: Knockout</div>
+</section>
+
+<section>
+  <h2>🔥 Why Join?</h2>
+  <div class="card">💰 Big Cash Prizes</div>
+  <div class="card">🌍 Compete with Top Players</div>
+  <div class="card">🏆 Bragging Rights</div>
+</section>
+
+<section id="register">
+  <h2>📝 Register Now</h2>
+
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Gamer Tag" required><br>
+    <input type="email" placeholder="Email" required><br>
+    
+    <select required>
+      <option value="">Select Platform</option>
+      <option>Mobile</option>
+      <option>PlayStation</option>
+      <option>PC</option>
+    </select><br>
+
+    <button class="cta-btn">Secure Your Spot</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 eFootball Tournament | Limited Slots Available
+</footer>
+
+<script>
+  function scrollToRegister() {
+    document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    alert("✅ Registration Successful! Check your email.");
+  }
+
+  // Countdown Timer
+  const countdown = document.getElementById("countdown");
+  const eventDate = new Date("May 10, 2026 18:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+    countdown.innerHTML = `⏳ Starts in ${days}d ${hours}h ${mins}m`;
+  }, 1000);
+</script>
+
+</body>
+</html>
